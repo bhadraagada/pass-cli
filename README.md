@@ -30,7 +30,7 @@ node dist/index.js --help
 Global (after publish):
 
 ```bash
-npm install -g pass-cli
+npm install -g aipassnav
 pass --help
 ```
 
