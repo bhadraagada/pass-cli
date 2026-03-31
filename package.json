@@ -1,0 +1,66 @@
+{
+  "name": "pass-cli",
+  "version": "0.1.0",
+  "description": "Checkpoint-based pass navigation for AI coding workflows",
+  "author": "pass-cli contributors",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/your-org"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/pass-cli.git"
+  },
+  "homepage": "https://github.com/your-org/pass-cli#readme",
+  "bugs": {
+    "url": "https://github.com/your-org/pass-cli/issues"
+  },
+  "keywords": [
+    "cli",
+    "git",
+    "checkpoint",
+    "ai",
+    "agent",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pass": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --out-dir dist --clean",
+    "dev": "tsup src/index.ts --format esm --dts --out-dir dist --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "lint": "npm run typecheck",
+    "verify": "npm run lint && npm run test && npm run build",
+    "pack:preview": "npm pack --dry-run",
+    "prepublishOnly": "npm run verify",
+    "release:patch": "npm version patch && npm publish --access public",
+    "release:minor": "npm version minor && npm publish --access public",
+    "release:major": "npm version major && npm publish --access public"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "chokidar": "^4.0.3",
+    "commander": "^14.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
